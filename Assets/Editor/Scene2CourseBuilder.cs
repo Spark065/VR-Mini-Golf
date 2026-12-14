@@ -168,7 +168,7 @@ public static class Scene2CourseBuilder
         Vector3 origin = Vector3.zero;
         Vector3 cornerPosition = origin + firstDirection * (tileStep * 4f);
 
-        GameObject start = PlaceCoursePiece(StartPrefabPath, piecesRoot, "01_Start", origin, firstRotation);
+        GameObject start = PlaceCoursePiece(StartPrefabPath, piecesRoot, "01_Start", origin, firstRotation * Quaternion.Euler(0f, 180f, 0f));
         PlaceCoursePiece(StraightPrefabPath, piecesRoot, "02_Straight", origin + firstDirection * tileStep, firstRotation);
         PlaceCoursePiece(
             DiamondPrefabPath,
@@ -1023,7 +1023,8 @@ public static class TwoSceneLevelDesignBuilder
             Scene1Path,
             new[]
             {
-                new PieceSpec("01_Start", StartPrefabPath, 0, 0, 0, false),
+                // start.prefab -Z yönüne açılır; oyun yönüne bakması için yarım tur döner.
+                new PieceSpec("01_Start", StartPrefabPath, 0, 0, 2, false),
                 new PieceSpec("02_Straight", StraightPrefabPath, 0, 1, 0, false),
                 new PieceSpec("03_Ramp_Low", RampLowPrefabPath, 0, 2, 0, false),
                 new PieceSpec("04_Straight", StraightPrefabPath, 0, 3, 0, false),
@@ -1043,7 +1044,8 @@ public static class TwoSceneLevelDesignBuilder
             Scene2Path,
             new[]
             {
-                new PieceSpec("01_Start", StartPrefabPath, 0, 0, 0, false),
+                // start.prefab -Z yönüne açılır; oyun yönüne bakması için yarım tur döner.
+                new PieceSpec("01_Start", StartPrefabPath, 0, 0, 2, false),
                 new PieceSpec("02_Straight", StraightPrefabPath, 0, 1, 0, false),
                 new PieceSpec("03_Obstacle_Diamond", DiamondPrefabPath, 0, 2, 0, true),
                 new PieceSpec("04_Ramp_Medium", RampMediumPrefabPath, 0, 3, 0, false),
